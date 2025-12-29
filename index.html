@@ -1,14 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+
+  <!-- هذا السطر هو الأهم لحل مشكلة الآيفون -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>Phrase Reminder</title>
 
-  <!-- CSS -->
-  <link rel="stylesheet" href="style.css" />
+  <!-- ربط ملف CSS -->
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
 <div class="app" id="app">
@@ -87,13 +90,52 @@
 
   <!-- Modal -->
   <div class="modal" id="modal" aria-hidden="true">
-    <div class="modalCard" role="dialog" aria-modal="true">
-      <!-- modal content كما هو -->
+    <div class="modalCard" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modalHead">
+        <div class="modalTitle" id="modalTitle">Add Phrase</div>
+        <button class="iconBtn" id="closeModalBtn" aria-label="Close">✕</button>
+      </div>
+
+      <div class="modalBody">
+        <div class="field">
+          <label class="lbl" for="inEn">Phrase (English / Spanish)</label>
+          <textarea id="inEn" class="input" rows="3" placeholder="Type the phrase..."></textarea>
+        </div>
+
+        <div class="field">
+          <label class="lbl" for="inAr">Translation (Arabic) — optional</label>
+          <textarea id="inAr" class="input rtl" rows="3" placeholder="اكتب الترجمة العربية (اختياري)..."></textarea>
+        </div>
+
+        <div class="fieldRow">
+          <div class="field">
+            <label class="lbl" for="inLevel">Level</label>
+            <select id="inLevel" class="select">
+              <option value="Again">Again</option>
+              <option value="Hard">Hard</option>
+              <option value="Good" selected>Good</option>
+              <option value="Easy">Easy</option>
+            </select>
+          </div>
+
+          <div class="field tip">
+            <div class="tipTitle">Tip</div>
+            <div class="tipText">
+              After saving, use the level buttons to re-classify quickly.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modalFoot">
+        <button class="btn" id="cancelBtn">Cancel</button>
+        <button class="btn primary" id="saveBtn">Save</button>
+      </div>
     </div>
   </div>
 </div>
 
-<!-- JS -->
+<!-- ربط ملف JavaScript -->
 <script src="script.js"></script>
 
 </body>
