@@ -1,0 +1,120 @@
+<div class="app" id="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">PV</div>
+      <div class="titles">
+        <div class="title">Phrase Reminder</div>
+        <div class="subtitle">Local • Fast • Dark</div>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="ctrl">
+        <label class="lbl" for="filterLevel">Filter</label>
+        <select id="filterLevel" class="select">
+          <option value="All">All</option>
+          <option value="Again">Again</option>
+          <option value="Hard">Hard</option>
+          <option value="Good">Good</option>
+          <option value="Easy">Easy</option>
+        </select>
+      </div>
+
+      <div class="ctrl">
+        <label class="lbl" for="ttsLang">TTS</label>
+        <select id="ttsLang" class="select">
+          <option value="en" selected>English (en)</option>
+          <option value="es">Spanish (es)</option>
+        </select>
+      </div>
+
+      <div class="ctrl grow">
+        <label class="lbl" for="voiceSelect">Voice</label>
+        <select id="voiceSelect" class="select">
+          <option value="">Auto</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main class="stage">
+    <section class="card">
+      <div class="phraseArea">
+        <div class="phraseEn" id="phraseEn">No phrases yet. Tap + Add.</div>
+        <div class="phraseAr" id="phraseAr"></div>
+      </div>
+
+      <div class="navRow">
+        <button class="btn" id="prevBtn">Previous</button>
+        <button class="btn primary" id="nextBtn">Next</button>
+      </div>
+
+      <div class="playRow">
+        <button class="btn" id="playOnceBtn">Play Once</button>
+        <button class="btn primary" id="startAutoBtn">Start Auto</button>
+        <button class="btn danger" id="stopAutoBtn" disabled>Stop</button>
+      </div>
+
+      <div class="levels">
+        <button class="pill" data-level="Again">Again <span class="count" id="cAgain">0</span></button>
+        <button class="pill" data-level="Hard">Hard <span class="count" id="cHard">0</span></button>
+        <button class="pill" data-level="Good">Good <span class="count" id="cGood">0</span></button>
+        <button class="pill" data-level="Easy">Easy <span class="count" id="cEasy">0</span></button>
+      </div>
+
+      <div class="crudRow">
+        <button class="btn outline" id="addBtn">+ Add</button>
+        <button class="btn outline" id="editBtn" disabled>Edit</button>
+        <button class="btn outline danger" id="delBtn" disabled>Delete</button>
+      </div>
+
+      <div class="hint" id="hint"></div>
+    </section>
+  </main>
+
+  <!-- Modal -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modalCard" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modalHead">
+        <div class="modalTitle" id="modalTitle">Add Phrase</div>
+        <button class="iconBtn" id="closeModalBtn" aria-label="Close">✕</button>
+      </div>
+
+      <div class="modalBody">
+        <div class="field">
+          <label class="lbl" for="inEn">Phrase (English / Spanish)</label>
+          <textarea id="inEn" class="input" rows="3" placeholder="Type the phrase..."></textarea>
+        </div>
+
+        <div class="field">
+          <label class="lbl" for="inAr">Translation (Arabic) — optional</label>
+          <textarea id="inAr" class="input rtl" rows="3" placeholder="اكتب الترجمة العربية (اختياري)..."></textarea>
+        </div>
+
+        <div class="fieldRow">
+          <div class="field">
+            <label class="lbl" for="inLevel">Level</label>
+            <select id="inLevel" class="select">
+              <option value="Again">Again</option>
+              <option value="Hard">Hard</option>
+              <option value="Good" selected>Good</option>
+              <option value="Easy">Easy</option>
+            </select>
+          </div>
+
+          <div class="field tip">
+            <div class="tipTitle">Tip</div>
+            <div class="tipText">After saving, use the level buttons to re-classify quickly.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modalFoot">
+        <button class="btn" id="cancelBtn">Cancel</button>
+        <button class="btn primary" id="saveBtn">Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
