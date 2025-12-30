@@ -8,15 +8,9 @@
 
 const STORAGE_KEY = "phrase_reminder_phrases_v1";
 
-/* ✅ مكان تغيير سرعة القراءة:
-   1.00 = طبيعي غالباً على iPhone
-   0.90 = أبطأ قليلاً
-   1.10 = أسرع قليلاً
-*/
-const TTS_RATE = 0.95;
-
-/* (اختياري) نبرة الصوت: 1.0 طبيعي */
-const TTS_PITCH = 1.0;
+/* ✅ مكان تغيير سرعة القراءة (أبطأ قليلاً):
+   غيّر القيمة بين 0.80 إلى 1.05 حسب رغبتك */
+const TTS_RATE = 0.7;
 
 /* ✅ الفاصل بين الجمل في وضع Auto (3 ثواني) */
 const AUTO_GAP_MS = 3000;
@@ -158,7 +152,9 @@ function render() {
   phraseArEl.textContent = p.ar || "";
 
   setHint(
-    `Showing ${currentIndex + 1} of ${filtered.length} (Filter: ${getFilterLevel()})`
+    `Showing ${currentIndex + 1} of ${
+      filtered.length
+    } (Filter: ${getFilterLevel()})`
   );
 }
 
@@ -192,7 +188,7 @@ function closeModal() {
   modal.setAttribute("aria-hidden", "true");
 }
 
-// ---------- TTS (Improved voice selection) ----------
+// ---------- TTS ----------
 function filterVoicesToEnEs(voices) {
   return voices.filter((v) => {
     const l = (v.lang || "").toLowerCase();
@@ -200,45 +196,11 @@ function filterVoicesToEnEs(voices) {
   });
 }
 
-/* نرتّب الأصوات لتفضيل الأكثر "طبيعية" على iPhone:
-   - الأصوات المحلية (localService)
-   - الافتراضي (default)
-   - Siri / Enhanced / Premium
-*/
-function scoreVoice(v, lang) {
-  const name = (v.name || "").toLowerCase();
-  const vLang = (v.lang || "").toLowerCase();
-  let score = 0;
-
-  // لغة مطابقة تماماً
-  if (vLang.startsWith(lang)) score += 50;
-
-  // محلي + افتراضي
-  if (v.localService) score += 30;
-  if (v.default) score += 25;
-
-  // تفضيلات أسماء شائعة للجودة
-  if (name.includes("siri")) score += 40;
-  if (name.includes("enhanced")) score += 25;
-  if (name.includes("premium")) score += 20;
-
-  // بعض المزودين الجيدين (قد يظهرون على بعض الأجهزة/المتصفحات)
-  if (name.includes("google")) score += 10;
-  if (name.includes("microsoft")) score += 8;
-
-  // تقليل احتمالية أصوات “Robot/Compact”
-  if (name.includes("compact")) score -= 10;
-  if (name.includes("robot")) score -= 20;
-
-  return score;
-}
-
 function rebuildVoiceSelect() {
   const lang = normalizeLang(ttsLangEl.value);
-
-  filteredVoices = availableVoices
-    .filter((v) => (v.lang || "").toLowerCase().startsWith(lang))
-    .sort((a, b) => scoreVoice(b, lang) - scoreVoice(a, lang));
+  filteredVoices = availableVoices.filter((v) =>
+    (v.lang || "").toLowerCase().startsWith(lang)
+  );
 
   // keep "Auto"
   voiceSelectEl.innerHTML = `<option value="">Auto</option>`;
@@ -277,12 +239,12 @@ function pickVoice() {
     if (exact) return exact;
   }
 
-  // Auto: pick highest-score matching language
-  const best = availableVoices
-    .filter((v) => (v.lang || "").toLowerCase().startsWith(lang))
-    .sort((a, b) => scoreVoice(b, lang) - scoreVoice(a, lang))[0];
-
-  return best || null;
+  // Auto: pick first matching language
+  return (
+    availableVoices.find((v) =>
+      (v.lang || "").toLowerCase().startsWith(lang)
+    ) || null
+  );
 }
 
 function stopSpeaking() {
@@ -310,11 +272,7 @@ function speakText(text) {
     const u = new SpeechSynthesisUtterance(text);
     const lang = normalizeLang(ttsLangEl.value);
     u.lang = lang;
-
-    // ✅ التحكم بالسلاسة
     u.rate = TTS_RATE;
-    u.pitch = TTS_PITCH;
-    u.volume = 1;
 
     const v = pickVoice();
     if (v) u.voice = v;
@@ -322,14 +280,7 @@ function speakText(text) {
     u.onend = () => resolve();
     u.onerror = () => resolve();
 
-    // بعض نسخ Safari تتحسن باستدعاء speak بعد microtask
-    setTimeout(() => {
-      try {
-        window.speechSynthesis.speak(u);
-      } catch {
-        resolve();
-      }
-    }, 0);
+    window.speechSynthesis.speak(u);
   });
 }
 
